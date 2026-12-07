@@ -83,7 +83,7 @@ resource "aws_iam_role" "ssm_role" {
     Statement = [{
       Action    = "sts:AssumeRole"
       Effect    = "Allow"
-      Principal = { Service = "https://amazonaws.com" }
+      Principal = { Service = "ssm.amazonaws.com" }
     }]
   })
 }
