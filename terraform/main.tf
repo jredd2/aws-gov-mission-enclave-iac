@@ -121,8 +121,9 @@ resource "aws_instance" "mission_node" {
   # Install SSM Agent on boot so you can connect via browser without SSH
   user_data = <<-EOF
               #!/bin/bash
-              dnf install -y https://amazonaws.com
+              sudo dnf install -y https://s3.amazonaws.com/ec2-downloads-windows/SSMAgent/latest/linux_amd64/amazon-ssm-agent.rpm
               systemctl enable --now amazon-ssm-agent
+              systemctl status amazon-ssm-agent
               EOF
 
   tags = {
